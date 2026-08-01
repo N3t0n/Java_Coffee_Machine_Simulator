@@ -28,31 +28,34 @@ public class CoffeeMachine {
     static int cups = 9;
     static int money = 550;
 
+    static Boolean stopMachine = false;
+
     static Coffee espresso = new Coffee("espresso", 250, 0, 16, 4);
     static Coffee latte = new Coffee("latte", 350, 75, 20, 7);
     static Coffee cappuccino = new Coffee("cappuccino", 200, 100, 12, 6);
 
     public static void main(String[] args) {
 
-        coffeeMachineState(water, milk, coffeeBeans, cups, money);
-
-        System.out.println("Write action (buy, fill, take):");
-        switch (coffeeMachineScanner.next()) {
-            case "buy":
-                buy();
-                break;
-            case "fill":
-                fill();
-                break;
-            case "take":
-                take();
-                break;
-            default:
-                System.out.println("Invalid action");
-                break;
-
-        }
-        coffeeMachineState(water, milk, coffeeBeans, cups, money);
+        do {
+            System.out.println("Write action (buy, fill, take, remaining, exit):");
+            switch (coffeeMachineScanner.next()) {
+                case "buy":
+                    buy();
+                    break;
+                case "fill":
+                    fill();
+                    break;
+                case "take":
+                    take();
+                    break;
+                case "remaining":
+                    coffeeMachineState(water, milk, coffeeBeans, cups, money);
+                    break;
+                case "exit":
+                    stopMachine = true;
+                    break;
+            }
+        } while (!stopMachine);
 
     }
 
@@ -66,45 +69,66 @@ public class CoffeeMachine {
         System.out.println("$" + money + " of money");
     }
 
+    public static boolean hasEnoughResources(Coffee coffee) {
+        return water >= coffee.water
+                && milk >= coffee.milk
+                && coffeeBeans >= coffee.coffeeBeans
+                && cups >= 1;
+    }
+
+    public static void printMissingResource(Coffee coffee) {
+        if (water < coffee.water) {
+            System.out.println("Sorry, not enough water!");
+        } else if (milk < coffee.milk) {
+            System.out.println("Sorry, not enough milk!");
+        } else if (coffeeBeans < coffee.coffeeBeans) {
+            System.out.println("Sorry, not enough coffee beans!");
+        } else if (cups < 1) {
+            System.out.println("Sorry, not enough disposable cups!");
+        }
+    }
+
     public static void buy() {
-        System.out.println("What do you want to buy? 1 - espresso, 2 - latte, 3 - cappuccino:");
-        int coffeeType = coffeeMachineScanner.nextInt();
+        System.out.println("What do you want to buy? 1 - espresso, 2 - latte, 3 - cappuccino, back - to main menu:");
+        String coffeeType = coffeeMachineScanner.next();
 
         switch (coffeeType) {
-            case 1:
-                if (water >= espresso.water && coffeeBeans >= espresso.coffeeBeans) {
+            case "1":
+                if (hasEnoughResources(espresso)) {
                     water -= espresso.water;
                     coffeeBeans -= espresso.coffeeBeans;
                     money += espresso.cost;
                     cups--;
-                    System.out.println("Making you a " + espresso.coffeeType);
+                    System.out.println("I have enough resources, making you a coffee!");
                 } else {
-                    System.out.println("Sorry, not enough resources!");
+                    printMissingResource(espresso);
                 }
                 break;
-            case 2:
-                if (water >= latte.water && milk >= latte.milk && coffeeBeans >= latte.coffeeBeans) {
+            case "2":
+                if (hasEnoughResources(latte)) {
                     water -= latte.water;
                     milk -= latte.milk;
                     coffeeBeans -= latte.coffeeBeans;
                     money += latte.cost;
                     cups--;
-                    System.out.println("Making you a " + latte.coffeeType);
+                    System.out.println("I have enough resources, making you a coffee!");
                 } else {
-                    System.out.println("Sorry, not enough resources!");
+                    printMissingResource(latte);
                 }
                 break;
-            case 3:
-                if (water >= cappuccino.water && milk >= cappuccino.milk && coffeeBeans >= cappuccino.coffeeBeans) {
+            case "3":
+                if (hasEnoughResources(cappuccino)) {
                     water -= cappuccino.water;
                     milk -= cappuccino.milk;
                     coffeeBeans -= cappuccino.coffeeBeans;
                     money += cappuccino.cost;
                     cups--;
-                    System.out.println("Making you a " + cappuccino.coffeeType);
+                    System.out.println("I have enough resources, making you a coffee!");
                 } else {
-                    System.out.println("Sorry, not enough resources!");
+                    printMissingResource(cappuccino);
                 }
+                break;
+            case "back":
                 break;
             default:
                 System.out.println("Invalid coffee type");
