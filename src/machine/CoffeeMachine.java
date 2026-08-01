@@ -27,6 +27,7 @@ public class CoffeeMachine {
     static int coffeeBeans = 120;
     static int cups = 9;
     static int money = 550;
+    static int coffeesMade = 0;
 
     static Boolean stopMachine = false;
 
@@ -37,7 +38,7 @@ public class CoffeeMachine {
     public static void main(String[] args) {
 
         do {
-            System.out.println("Write action (buy, fill, take, remaining, exit):");
+            System.out.println("Write action (buy, fill, take, clean, remaining, exit):");
             switch (coffeeMachineScanner.next()) {
                 case "buy":
                     buy();
@@ -47,6 +48,9 @@ public class CoffeeMachine {
                     break;
                 case "take":
                     take();
+                    break;
+                case "clean":
+                    clean();
                     break;
                 case "remaining":
                     coffeeMachineState(water, milk, coffeeBeans, cups, money);
@@ -89,6 +93,11 @@ public class CoffeeMachine {
     }
 
     public static void buy() {
+        if (coffeesMade == 10) {
+            System.out.println("I need cleaning!");
+            return;
+        }
+
         System.out.println("What do you want to buy? 1 - espresso, 2 - latte, 3 - cappuccino, back - to main menu:");
         String coffeeType = coffeeMachineScanner.next();
 
@@ -99,6 +108,7 @@ public class CoffeeMachine {
                     coffeeBeans -= espresso.coffeeBeans;
                     money += espresso.cost;
                     cups--;
+                    coffeesMade++;
                     System.out.println("I have enough resources, making you a coffee!");
                 } else {
                     printMissingResource(espresso);
@@ -111,6 +121,7 @@ public class CoffeeMachine {
                     coffeeBeans -= latte.coffeeBeans;
                     money += latte.cost;
                     cups--;
+                    coffeesMade++;
                     System.out.println("I have enough resources, making you a coffee!");
                 } else {
                     printMissingResource(latte);
@@ -123,6 +134,7 @@ public class CoffeeMachine {
                     coffeeBeans -= cappuccino.coffeeBeans;
                     money += cappuccino.cost;
                     cups--;
+                    coffeesMade++;
                     System.out.println("I have enough resources, making you a coffee!");
                 } else {
                     printMissingResource(cappuccino);
@@ -158,5 +170,10 @@ public class CoffeeMachine {
     public static void take() {
         System.out.println("I gave you $" + money);
         money = 0;
+    }
+
+    public static void clean() {
+        coffeesMade = 0;
+        System.out.println("I have been cleaned!");
     }
 }

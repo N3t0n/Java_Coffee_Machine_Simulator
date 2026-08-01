@@ -1,0 +1,22 @@
+# Build outputs
+out/
+build/
+**/build/
+**/out/
+*.class
+
+# IDE and local files
+.idea/
+.gradle/
+
+# Learning platform files
+_hyperskill_backup/
+Coffee Machine Simulator with Java/
+course-info.yaml
+course-remote-info.yaml
+build.gradle
+settings.gradle
+gradlew
+gradlew.bat
+gradle/
+util/
